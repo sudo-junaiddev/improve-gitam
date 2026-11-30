@@ -1,5 +1,37 @@
 [
   {
+    "id": "g-digital-repo",
+    "title": "GITAM Digital Repository",
+    "description": "All PYQs, Subject related resource materials.",
+    "category": "Library",
+    "url": "https://digitalrepository.gitam.edu/",
+    "verified": true
+  },
+  {
+    "id": "gdrl",
+    "title": "GITAM Digital Resources",
+    "description": "All E-books, E-Journals and Database of E-books across all GITAM universities and Publications.",
+    "category": "Library",
+    "url": "https://www.gitam.edu/library/digital-resources",
+    "verified": true
+  },
+  {
+    "id": "gdl-iris",
+    "title": "G-IRINS",
+    "description": "All the research papers(not paper, just stats only) published by college facility.",
+    "category": "Library",
+    "url": "https://gitam.irins.or",
+    "verified": true
+  },
+  {
+    "id": "gdl-shodhganga",
+    "title": "GITAM Shodhganga",
+    "description": "Publish your Theses to Shodhganga: A reservoir of Indian Theses from GITAM.",
+    "category": "Library",
+    "url": "https://librarysystem.gitam.edu/cgi-bin/koha/opac-main.pl",
+    "verified": true
+  },
+  {
     "id": "g-student",
     "title": "G-Student",
     "description": "Student login portal",
@@ -40,13 +72,7 @@
     "url": "https://www.gitam.edu/library",
     "verified": false
   },
-  {
-    "id": "g-digital-repo",
-    "title": "GITAM Digital Repository",
-    "description": "All PYQs, Subject related resource materials.",
-    "url": "https://digitalrepository.gitam.edu/",
-    "verified": true
-  },
+
   {
     "id": "g-parent",
     "title": "G-Parent",
