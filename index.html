@@ -70,14 +70,10 @@
           const response = await fetch("db/db.json");
 
           if (!response.ok) {
-            throw new Error("Unable to load db.json");
+            throw new Error("Unable to load db");
           }
 
           const projects = await response.json();
-
-          if (!Array.isArray(projects)) {
-            throw new Error("db.json must contain an array");
-          }
 
           projectCount.textContent =
             projects.length +
