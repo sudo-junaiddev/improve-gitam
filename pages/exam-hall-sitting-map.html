@@ -10,11 +10,7 @@
       rel="stylesheet"
       type="text/css"
     />
-    <link
-      href="/css/style.css"
-      rel="stylesheet"
-      type="text/css"
-    />
+    <link href="/css/style.css" rel="stylesheet" type="text/css" />
     <style>
       :root {
         --bg: #0b1220;
@@ -240,8 +236,13 @@
                 </button>
               </div>
               <p class="text-[var(--muted)] text-[var(--text-xs)] mt-2">
-                Format: Row + block number, e.g. "A1-2" = Row A, Seat 2
+                Format: Row + block number - seat in block, e.g. "A1-2" = Row A,
+                Block 1, Seat 2
               </p>
+              <p
+                id="seatStatus"
+                class="text-[var(--blue-light)] text-[var(--text-xs)] mt-1 min-h-[16px]"
+              ></p>
             </div>
           </div>
 
@@ -253,6 +254,10 @@
             <p>
               <strong>Admission Number:</strong>
               <span id="summaryAdmNo">N/A</span>
+            </p>
+            <p>
+              <strong>Building:</strong>
+              <span id="summaryBuilding">SB</span>
             </p>
             <p>
               <strong>Seat No.:</strong> <span id="summarySeatNo">N/A</span>
@@ -280,113 +285,6 @@
         <b>Junaid</b>
       </a>
     </footer>
-    <script>
-      const SITTING_LOOKUP_URL =
-        "https://gstudent.gitam.edu/Hallticket/Roomdetails";
-
-      document.getElementById("checkBtn").addEventListener("click", () => {
-        const admNo = document.getElementById("admNo").value.trim();
-        if (!admNo) return;
-        document.getElementById("summaryAdmNo").textContent = admNo;
-        const url = `${SITTING_LOOKUP_URL}?regdno=${encodeURIComponent(admNo)}`;
-        window.open(url, "_blank");
-      });
-
-      const buildingSelect = document.getElementById("buildingSelect");
-      const shapeSB = document.getElementById("shapeSB");
-      const shapeVB = document.getElementById("shapeVB");
-
-      buildingSelect.addEventListener("change", (e) => {
-        const isSB = e.target.value === "SB";
-        shapeSB.style.display = isSB ? "block" : "none";
-        shapeVB.style.display = isSB ? "none" : "block";
-        shapeSB.classList.toggle("selected", isSB);
-        shapeVB.classList.toggle("selected", !isSB);
-      });
-
-      const rows = ["A", "B", "C", "D", "E", "F", "G"];
-
-      function pairsForRow(row) {
-        return row === "A"
-          ? [
-              [1, 2],
-              [3, 4],
-            ]
-          : [
-              [1, 2],
-              [3, 4],
-              [5, 6],
-            ];
-      }
-
-      function renderChart(highlightRow = null, highlightSeat = null) {
-        const container = document.getElementById("seatChart");
-        container.innerHTML = "";
-
-        rows.forEach((row) => {
-          const rowEl = document.createElement("div");
-          rowEl.className = "seat-row";
-
-          const label = document.createElement("div");
-          label.className = "seat-row-label";
-          label.textContent = row;
-          rowEl.appendChild(label);
-
-          const pairs = pairsForRow(row);
-          pairs.forEach((pair, i) => {
-            const pairEl = document.createElement("div");
-            pairEl.className = "seat-pair";
-            if (row === "A" && i === 1) {
-              pairEl.classList.add("aisle-gap");
-            }
-            pair.forEach((seatNum) => {
-              const seatEl = document.createElement("div");
-              seatEl.className = "seat";
-              if (row === highlightRow && seatNum === highlightSeat) {
-                seatEl.classList.add("highlight");
-              }
-              seatEl.textContent = seatNum;
-              pairEl.appendChild(seatEl);
-            });
-            rowEl.appendChild(pairEl);
-          });
-
-          container.appendChild(rowEl);
-        });
-      }
-
-      renderChart();
-
-      document.getElementById("findSeatBtn").addEventListener("click", () => {
-        const raw = document
-          .getElementById("seatInput")
-          .value.trim()
-          .toUpperCase();
-        const match = raw.match(/^([A-G])\d*-(\d+)$/);
-        if (!match) {
-          alert('Please use the format "A1-2" (Row A, seat 2).');
-          return;
-        }
-        const row = match[1];
-        const seatNum = parseInt(match[2], 10);
-
-        const validSeats = pairsForRow(row).flat();
-        if (!validSeats.includes(seatNum)) {
-          alert(`Seat ${seatNum} does not exist in row ${row}.`);
-          return;
-        }
-        document.getElementById("summarySeatNo").textContent = raw;
-        renderChart(row, seatNum);
-      });
-
-      document.getElementById("printBtn").addEventListener("click", () => {
-        const admNo = document.getElementById("admNo").value.trim();
-        const seatNo = document.getElementById("seatInput").value.trim();
-        if (admNo) document.getElementById("summaryAdmNo").textContent = admNo;
-        if (seatNo)
-          document.getElementById("summarySeatNo").textContent = seatNo;
-        window.print();
-      });
-    </script>
+    <script src="./exam-hall-mapping.js"></script>
   </body>
 </html>
