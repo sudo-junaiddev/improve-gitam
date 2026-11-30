@@ -21,7 +21,7 @@
           <h1>GITAM services</h1>
           <p>
             All GITAM Uni's services are scattered across apps and websites,
-            stacked up in G-Portal, and some are lost on the web but still live.
+            stacked up in G-Portal.
             Here you'll find all services, organized with the info you need.
           </p>
         </div>
@@ -56,9 +56,7 @@
       </section>
 
       <footer class="site-footer">
-        GITAM Services
-        <span class="footer-separator">•</span>
-        Built by
+        Made by
         <a href="https://www.abujuni.dev" target="_blank" rel="noopener"
           >Junaid</a
         >
@@ -101,7 +99,7 @@
           .map(
             (c) => `
         <button data-cat="${esc(c)}"
-          class="btn btn-xs ${c === activeCategory ? "btn-primary" : "btn-outline"}">
+          class="btn btn-xs ${c === activeCategory ? "btn-primary" : "btn-outline"}"  style="height: 32px; padding:10px; align-content: center;align-items: center;text-align: center;">
           ${esc(c)}
         </button>`,
           )
