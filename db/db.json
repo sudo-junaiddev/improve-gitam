@@ -8,8 +8,12 @@
     "link": "/pages/gitam-services.html"
   },
   {
-    "title": "[GITAM BLR] Exam hall Sitting Position and Hall-ticket",
+    "title": "[GITAM BLR] Exam hall Sitting Map",
     "link": "/pages/exam-hall-sitting-map.html"
+  },
+  {
+    "title": "[BETA] [GITAM BLR] Find Me In Exam Hall?",
+    "link": "/pages/find-me-in-exam-hall.html"
   },
   {
     "title": "Connect to GITAM WIFI",
